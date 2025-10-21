@@ -1,0 +1,27 @@
+{
+  "name": "price-checker",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/backend",
+    "packages/frontend"
+  ],
+   "overrides": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "npm run dev --workspace=@price-checker/frontend",
+    "dev:backend": "npm run dev --workspace=@price-checker/backend",
+    "build:frontend": "npm run build --workspace=price-checker/frontend",
+    "install:backend": "cd packages/backend && pip install flask flask-cors psycopg2-binary"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
